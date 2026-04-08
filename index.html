@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Blog - Mohammad Yasin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cream: #FAF8F3;
+            --cream-dark: #F5F1EA;
+            --ivory: #FFFEF9;
+            --charcoal: #2C2C2C;
+            --soft-black: #1a1a1a;
+            --gray: #5a5a5a;
+            --light-gray: #8a8a8a;
+            --gold: #D4AF37;
+            --gold-soft: #E5C76B;
+            --gold-pale: rgba(212, 175, 55, 0.1);
+            --border-light: #E8E4DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-size: 17px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 248, 243, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--soft-black);
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--soft-black);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--soft-black);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 1px solid var(--charcoal);
+            color: var(--charcoal);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+            border-color: var(--charcoal);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--soft-black);
+            letter-spacing: 1px;
+        }
+
+        .section-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* Biography Section */
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .bio-sidebar {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--ivory);
+            border: 1px solid var(--border-light);
+        }
+
+        .profile-img-placeholder {
+            width: 180px;
+            height: 180px;
+            background: var(--cream-dark);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .profile-img-placeholder i {
+            font-size: 3rem;
+            color: var(--light-gray);
+        }
+
+        .bio-sidebar h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--soft-black);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .bio-sidebar .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .traits-list {
+            border-top: 1px solid var(--border-light);
+            padding-top: 2rem;
+        }
+
+        .traits-list p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--light-gray);
+            margin-bottom: 1rem;
+        }
+
+        .trait-item {
+            font-style: italic;
+            color: var(--gray);
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .bio-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .bio-section {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .bio-section:last-child {
+            border-bottom: none;
+        }
+
+        .bio-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--soft-black);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .bio-section h4 i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .bio-section p, .bio-section ul {
+            color: var(--gray);
+            font-size: 1.05rem;
+            padding-left: 1.8rem;
+        }
+
+        .bio-section ul {
+            list-style: none;
+        }
+
+        .bio-section ul li {
+            margin: 0.5rem 0;
+            position: relative;
+        }
+
+        .bio-section ul li::before {
+            content: '—';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--gold);
+        }
+
+        .highlight-box {
+            background: var(--gold-pale);
+            border-left: 2px solid var(--gold);
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .highlight-box p {
+            padding-left: 0;
+            font-style: italic;
+            color: var(--charcoal);
+        }
+
+        /* Survey Section */
+        .survey-container {
+            background: var(--ivory);
+            border: 1px solid var(--border-light);
+            padding: 4rem;
+        }
+
+        .survey-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .survey-header i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .survey-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--soft-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .survey-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .questions-list {
+            margin-bottom: 4rem;
+        }
+
+        .question-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            gap: 2rem;
+            align-items: baseline;
+        }
+
+        .question-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            min-width: 30px;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            color: var(--charcoal);
+            font-weight: 400;
+        }
+
+        .results-box {
+            background: var(--cream);
+            border: 1px solid var(--border-light);
+            padding: 3rem;
+        }
+
+        .results-box h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--soft-black);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .results-box h4 i {
+            color: var(--gold);
+            margin-right: 0.5rem;
+        }
+
+        .results-intro {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            font-style: italic;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--ivory);
+            border: 1px solid var(--border-light);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .conclusion-box {
+            background: var(--ivory);
+            border-left: 2px solid var(--gold);
+            padding: 2rem;
+            font-style: italic;
+            color: var(--charcoal);
+        }
+
+        .conclusion-box strong {
+            font-style: normal;
+            color: var(--soft-black);
+        }
+
+        /* Routines Section */
+        .routines-container {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .routine-block {
+            background: var(--ivory);
+            border: 1px solid var(--border-light);
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .routine-header {
+            text-align: center;
+            padding-right: 2rem;
+            border-right: 1px solid var(--border-light);
+        }
+
+        .routine-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--cream);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .routine-icon i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .routine-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--soft-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .routine-type {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .routine-content {
+            padding-left: 1rem;
+        }
+
+        .routine-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .routine-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .routine-time {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .routine-desc {
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .reflexive-note {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--light-gray);
+            letter-spacing: 0.5px;
+        }
+
+        .reflexive-note i {
+            color: var(--gold);
+            margin-right: 0.5rem;
+        }
+
+        /* Trip Section */
+        .trip-container {
+            background: var(--ivory);
+            border: 1px solid var(--border-light);
+        }
+
+        .trip-header {
+            background: var(--cream);
+            padding: 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .trip-header i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .trip-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--soft-black);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .trip-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .meta-item i {
+            color: var(--gold);
+            margin-right: 0.5rem;
+        }
+
+        .trip-content {
+            padding: 4rem;
+        }
+
+        .trip-story {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        .trip-story p {
+            margin-bottom: 1.5rem;
+            text-indent: 2rem;
+        }
+
+        .trip-story p:first-child {
+            text-indent: 0;
+        }
+
+        .trip-story p:first-child::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            float: left;
+            line-height: 1;
+            padding-right: 1rem;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .highlight {
+            color: var(--soft-black);
+            font-weight: 500;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .anecdote-section {
+            background: var(--cream);
+            border: 1px solid var(--border-light);
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .anecdote-section::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .anecdote-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--soft-black);
+            margin-bottom: 1.5rem;
+            padding-left: 3rem;
+        }
+
+        .anecdote-section p {
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 2;
+            padding-left: 3rem;
+        }
+
+        .gallery-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .gallery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--soft-black);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--cream);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--gold);
+            background: var(--gold-pale);
+        }
+
+        .gallery-item i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .gallery-item span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .gallery-note {
+            text-align: center;
+            color: var(--light-gray);
+            margin-top: 2rem;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--soft-black);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto;
+            opacity: 0.5;
+        }
+
+        .footer-text {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-credit {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .bio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bio-sidebar {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .routine-block {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .routine-header {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-right: 0;
+                padding-bottom: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .survey-container, .trip-content {
+                padding: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                Mon<span>Blog</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#biographie">Biographie</a></li>
+                <li><a href="#sondage">Sondage</a></li>
+                <li><a href="#routines">Routines</a></li>
+                <li><a href="#voyage">Voyage</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Bienvenue</p>
+            <h1>Mohammad Yasin</h1>
+            <div class="hero-divider"></div>
+            <p>Un regard sur ma vie, mes passions et mes aventures</p>
+            <a href="#biographie" class="cta-button">Découvrir</a>
+        </div>
+    </section>
+
+    <!-- Biographie Section -->
+    <section id="biographie">
+        <div class="section-header fade-in">
+            <p class="section-label">À Propos</p>
+            <h2>Ma Biographie</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="bio-grid fade-in">
+            <div class="bio-sidebar">
+                <div class="profile-img-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Mohammad Yasin</h3>
+                <p class="subtitle">Étudiant & Athlète</p>
+
+                <div class="traits-list">
+                    <p>Qualités</p>
+                    <div class="trait-item">Drôle</div>
+                    <div class="trait-item">Nonchalant</div>
+                    <div class="trait-item">Actif</div>
+                    <div class="trait-item">Athlétique</div>
+                    <div class="trait-item">Gentil</div>
+                    <div class="trait-item">Serviable</div>
+                </div>
+            </div>
+
+            <div class="bio-content">
+                <div class="bio-section">
+                    <h4><i class="fas fa-birthday-cake"></i> Naissance & Origines</h4>
+                    <p>Né le 15 décembre 2011 à Téhéran, Iran. J'habite actuellement à Toronto, Ontario, Canada avec ma famille. J'ai une sœur. Notre famille descend de l'Imam Hassan, petit-fils du Prophète. Nous sommes musulmans chiites.</p>
+                </div>
+
+                <div class="bio-section">
+                    <h4><i class="fas fa-language"></i> Langues</h4>
+                    <ul>
+                        <li>Anglais</li>
+                        <li>Persan (Iranien)</li>
+                        <li>Espagnol</li>
+                    </ul>
+                </div>
+
+                <div class="bio-section">
+                    <h4><i class="fas fa-futbol"></i> Passions & Activités</h4>
+                    <p>Je joue au soccer/football dans une académie. J'aime aussi dessiner, jouer aux sports et jouer à FIFA. Je n'aime pas les activités malsaines ni les blessures.</p>
+                </div>
+
+                <div class="bio-section">
+                    <h4><i class="fas fa-star"></i> Fait Intéressant</h4>
+                    <div class="highlight-box">
+                        <p>Ma famille possède un restaurant en Iran! C'est une expérience fascinante de découvrir la culture culinaire iranienne et de voir comment fonctionne un restaurant.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sondage Section -->
+    <section id="sondage">
+        <div class="section-header fade-in">
+            <p class="section-label">Enquête</p>
+            <h2>Le Sondage</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="survey-container fade-in">
+            <div class="survey-header">
+                <i class="fas fa-futbol"></i>
+                <h3>Les Sports</h3>
+                <p>Un questionnaire sur les préférences sportives</p>
+            </div>
+
+            <div class="questions-list">
+                <div class="question-item">
+                    <span class="question-num">01</span>
+                    <span class="question-text">Quel est votre sport préféré?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">02</span>
+                    <span class="question-text">Combien de fois par semaine pratiquez-vous du sport?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">03</span>
+                    <span class="question-text">Préférez-vous les sports individuels ou d'équipe?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">04</span>
+                    <span class="question-text">Quelle est votre équipe favorite?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">05</span>
+                    <span class="question-text">Regardez-vous des matchs à la télévision?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">06</span>
+                    <span class="question-text">Avez-vous déjà participé à une compétition sportive?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">07</span>
+                    <span class="question-text">Quel athlète admirez-vous le plus?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">08</span>
+                    <span class="question-text">Préférez-vous le soccer ou le basketball?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">09</span>
+                    <span class="question-text">Faites-vous du sport pour le plaisir ou la compétition?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-num">10</span>
+                    <span class="question-text">Quel conseil donneriez-vous à quelqu'un qui veut commencer le sport?</span>
+                </div>
+            </div>
+
+            <div class="results-box">
+                <h4><i class="fas fa-chart-bar"></i> Synthèse des Résultats</h4>
+                <p class="results-intro">J'ai interrogé 20 élèves de ma classe sur leurs préférences sportives. Voici ce que j'ai découvert:</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">35%</div>
+                        <div class="stat-label">Préfèrent le soccer</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">55%</div>
+                        <div class="stat-label">Sports d'équipe</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">Pratiquent régulièrement</div>
+                    </div>
+                </div>
+
+                <div class="conclusion-box">
+                    <strong>Conclusion:</strong> La majorité des élèves préfèrent le soccer et pratiquent un sport régulièrement. Les sports d'équipe sont plus populaires que les sports individuels. Ces résultats montrent l'importance du sport dans la vie des jeunes.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routines Section -->
+    <section id="routines">
+        <div class="section-header fade-in">
+            <p class="section-label">Quotidien</p>
+            <h2>Mes Routines</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="routines-container">
+            <!-- School Day -->
+            <div class="routine-block fade-in">
+                <div class="routine-header">
+                    <div class="routine-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Journée d'École</h3>
+                    <span class="routine-type">Lundi au Vendredi</span>
+                </div>
+                <div class="routine-content">
+                    <div class="routine-item">
+                        <div class="routine-time">6h00 — Réveil</div>
+                        <div class="routine-desc">Je me réveille et je me prépare pour l'école</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Matin — Cours</div>
+                        <div class="routine-desc">J'ai cours d'anglais puis cours de théâtre</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">12h00 — Pause</div>
+                        <div class="routine-desc">Déjeuner avec mes amis, on joue au football</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Soir — 23h-00h</div>
+                        <div class="routine-desc">Je fais mes devoirs puis je me couche</div>
+                    </div>
+                    <div class="reflexive-note">
+                        <i class="fas fa-lightbulb"></i>
+                        Verbes pronominaux: me réveille, me prépare, me couche
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekend -->
+            <div class="routine-block fade-in">
+                <div class="routine-header">
+                    <div class="routine-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Journée de Weekend</h3>
+                    <span class="routine-type">Samedi & Dimanche</span>
+                </div>
+                <div class="routine-content">
+                    <div class="routine-item">
+                        <div class="routine-time">6h00 — Réveil</div>
+                        <div class="routine-desc">Je me réveille à la même heure</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Matin — Étude</div>
+                        <div class="routine-desc">J'étudie pendant 3 heures</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Après-midi — Détente</div>
+                        <div class="routine-desc">Je joue à FIFA puis je me détends avec ma famille</div>
+                    </div>
+                    <div class="reflexive-note">
+                        <i class="fas fa-lightbulb"></i>
+                        Verbes pronominaux: me réveille, me détends
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summer -->
+            <div class="routine-block fade-in">
+                <div class="routine-header">
+                    <div class="routine-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Vacances d'Été</h3>
+                    <span class="routine-type">Juillet & Août</span>
+                </div>
+                <div class="routine-content">
+                    <div class="routine-item">
+                        <div class="routine-time">Été 2024 — Voyage</div>
+                        <div class="routine-desc">Je suis allé en Iran passer du temps avec mon oncle</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Découverte</div>
+                        <div class="routine-desc">J'ai visité le restaurant de ma famille et je me suis reconnecté avec mes racines</div>
+                    </div>
+                    <div class="reflexive-note">
+                        <i class="fas fa-lightbulb"></i>
+                        Verbes pronominaux: me suis reconnecté
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ramadan -->
+            <div class="routine-block fade-in">
+                <div class="routine-header">
+                    <div class="routine-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Journée de Ramadan</h3>
+                    <span class="routine-type">Mois Sacré</span>
+                </div>
+                <div class="routine-content">
+                    <div class="routine-item">
+                        <div class="routine-time">Aube — Suhoor</div>
+                        <div class="routine-desc">Je me réveille pour le repas avant l'aube</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Journée — Jeûne</div>
+                        <div class="routine-desc">Je vais à l'école sans manger, je me concentre sur mes prières</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Coucher du soleil — Iftar</div>
+                        <div class="routine-desc">Je romps le jeûne avec ma famille</div>
+                    </div>
+                    <div class="routine-item">
+                        <div class="routine-time">Soir — Taraweeh</div>
+                        <div class="routine-desc">Je vais à la mosquée pour les prières</div>
+                    </div>
+                    <div class="reflexive-note">
+                        <i class="fas fa-lightbulb"></i>
+                        Verbes pronominaux: me réveille, me concentre
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voyage Section -->
+    <section id="voyage">
+        <div class="section-header fade-in">
+            <p class="section-label">Souvenirs</p>
+            <h2>Un Voyage Inoubliable</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="trip-container fade-in">
+            <div class="trip-header">
+                <i class="fas fa-plane"></i>
+                <h3>Istanbul & Antalya, Turquie</h3>
+                <div class="trip-meta">
+                    <div class="meta-item"><i class="fas fa-calendar"></i> Il y a quelques années (5 ans)</div>
+                    <div class="meta-item"><i class="fas fa-users"></i> Famille & Oncle</div>
+                    <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Turquie</div>
+                </div>
+            </div>
+
+            <div class="trip-content">
+                <div class="trip-story">
+                    <p>Quand j'avais cinq ans, j'ai fait un voyage extraordinaire en Turquie avec ma famille et la famille de mon oncle. C'était ma première fois dans ce magnifique pays qui mélange l'Europe et l'Asie.</p>
+
+                    <p>Nous avons visité Istanbul, une ville incroyable avec ses mosquées bleues, ses bazars colorés et son histoire fascinante. Nous sommes aussi allés à Antalya sur la côte méditerranéenne, où nous avons profité des belles plages et du soleil.</p>
+
+                    <p>Pendant ce voyage, nous avons exploré tous les sites touristiques recommandés. J'ai découvert l'Hagia Sophia, un ancien musée et mosquée magnifique. Nous avons aussi goûté aux célèbres plats turcs comme le kebab, le baklava et le doner. La nourriture était délicieuse!</p>
+                </div>
+
+                <div class="anecdote-section">
+                    <h4>L'Anecdote Spéciale</h4>
+                    <p>Le moment le plus mémorable de ce voyage était notre hôtel. Notre chambre était sur deux étages — c'était comme un petit appartement! Et devinez quoi? La famille de mon oncle avait exactement la même chambre, et nos chambres étaient connectées entre elles!</p>
+                    <p style="margin-top: 1rem;">Je me souviens que je courais entre les deux chambres, montant et descendant les escaliers. C'était comme avoir une maison géante juste pour nous! Je jouais avec mes cousins toute la journée sans avoir besoin de sortir de l'hôtel. Cette connexion spéciale entre nos chambres a rendu ce voyage vraiment unique et inoubliable.</p>
+                </div>
+
+                <div class="gallery-section">
+                    <p class="gallery-title">Galerie de Souvenirs</p>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <i class="fas fa-image"></i>
+                            <span>Istanbul</span>
+                        </div>
+                        <div class="gallery-item">
+                            <i class="fas fa-image"></i>
+                            <span>Antalya</span>
+                        </div>
+                        <div class="gallery-item">
+                            <i class="fas fa-image"></i>
+                            <span>L'Hôtel</span>
+                        </div>
+                        <div class="gallery-item">
+                            <i class="fas fa-image"></i>
+                            <span>La Famille</span>
+                        </div>
+                    </div>
+                    <p class="gallery-note">Les photos personnelles seront ajoutées bientôt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Mohammad<span>Yasin</span></div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">
+                Merci d'avoir visité mon blog.<br>
+                Créé avec soin pour le cours FSF1D1 — Travail Indépendant d'Étude.
+            </p>
+            <p class="footer-credit">FSF1D1 ISU 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
